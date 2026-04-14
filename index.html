@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quién pasa a segunda vuelta?</title>
+    <!-- Google Fonts: Inter para un look moderno y sobrio -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Chart.js de CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>🗳️ ¿Quién pasa a segunda vuelta?</h1>
+            <p>Estimador electoral basado en tendencia histórica.</p>
+        </header>
+
+        <main>
+            <section class="panel form-panel">
+                <h2>Ingreso de Datos</h2>
+                <form id="dataForm">
+                    <div class="form-grid">
+                        <div class="input-group input-sol">
+                            <label for="votosSol">Votos SOL ☀️</label>
+                            <input type="number" id="votosSol" name="votosSol" required min="0" placeholder="Ej: 1540000">
+                        </div>
+                        <div class="input-group input-r">
+                            <label for="votosR">Votos R 🌊</label>
+                            <input type="number" id="votosR" name="votosR" required min="0" placeholder="Ej: 1530000">
+                        </div>
+                        <div class="input-group input-jp">
+                            <label for="votosJp">Votos JP 🍀</label>
+                            <input type="number" id="votosJp" name="votosJp" required min="0" placeholder="Ej: 1450000">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="porcentaje">% Escrutado</label>
+                            <input type="number" id="porcentaje" name="porcentaje" required min="0" max="100" step="0.001" placeholder="Ej: 98.45">
+                        </div>
+                        <div class="input-group">
+                            <label for="fechaHora">Fecha y Hora</label>
+                            <input type="datetime-local" id="fechaHora" name="fechaHora" required>
+                        </div>
+                    </div>
+                    <!-- Contenedor para el error de porcentaje válido -->
+                    <div id="error-message" class="error-hidden">El porcentaje escrutado debe ser mayor al último registro ingresado.</div>
+                    <button type="submit" class="btn-submit">Agregar Medición</button>
+                </form>
+            </section>
+
+            <section class="panel history-panel">
+                <details>
+                    <summary>Ver Historial de Mediciones Registradas (<span id="countRecords">0</span>)</summary>
+                    <div class="table-responsive">
+                        <table id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th>Fecha y Hora</th>
+                                    <th>%</th>
+                                    <th class="color-sol">SOL</th>
+                                    <th class="color-r">R</th>
+                                    <th class="color-jp">JP</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Los registros se inyectarán aquí -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <button type="button" class="btn-danger" id="btnClearAll">Borrar todo el historial</button>
+                </details>
+            </section>
+
+            <section class="dashboard">
+                <div class="panel kpi-card" id="card-tendencia">
+                    <h3>Proyección Lineal Principal</h3>
+                    <p class="kpi-winner">---</p>
+                    <p class="kpi-desc">Según el ritmo general</p>
+                </div>
+                <div class="panel kpi-card" id="card-positivo">
+                    <h3>Escenario Positivo (SOL)</h3>
+                    <p class="kpi-winner">---</p>
+                    <p class="kpi-desc">Impulso alto SOL (+RMSE)</p>
+                </div>
+                <div class="panel kpi-card" id="card-negativo">
+                    <h3>Escenario Negativo (SOL)</h3>
+                    <p class="kpi-winner">---</p>
+                    <p class="kpi-desc">Caída SOL (-RMSE)</p>
+                </div>
+                <div class="panel kpi-card" id="card-reciente">
+                    <h3>Reacción Última Brecha</h3>
+                    <p class="kpi-winner">---</p>
+                    <p class="kpi-desc">Mayor captador de votos reciente</p>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <div class="panel chart-container main-chart">
+                    <h2>Proyección hacia el 100%</h2>
+                    <canvas id="chartEstimacion"></canvas>
+                </div>
+                <div class="diff-charts">
+                    <div class="panel chart-container">
+                        <h2>Diferencia: R vs SOL</h2>
+                        <canvas id="chartDiffR"></canvas>
+                    </div>
+                    <div class="panel chart-container">
+                        <h2>Diferencia: JP vs SOL</h2>
+                        <canvas id="chartDiffJp"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
